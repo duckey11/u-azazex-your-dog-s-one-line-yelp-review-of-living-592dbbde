@@ -1,6 +1,6 @@
 import os
 
-LINE = "2 stars: Gary the robot vacuum gets charged every night; my 'in a minute' lasts 47. But when thunder hits, he hides under my blanket. Turns out we're both rescues."
+LINE = "2 stars: Gary the robot vacuum gets charged every night; my 'in a minute' lasts 47. But when thunder hits, he squeezes under my blanket. Turns out we're both rescues."
 
 
 def main():
