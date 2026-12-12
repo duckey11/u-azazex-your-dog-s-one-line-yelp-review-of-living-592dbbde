@@ -1,44 +1,68 @@
 #!/usr/bin/env python3
-"""Write one dog-authored Yelp review to entry.txt.
+"""One-line Yelp review, written by the dog.
 
-Staged like a real listing: Mike's bed is named and rated first,
-the score flips from one star to five, and the dog proudly claims
-most of the mattress, demoting Mike to guest in his own bed.
+Angle: the review opens like a Yelp listing, owner name and star
+rating first, then the evidence. The dog is not complaining about
+the bell ritual; he is bragging about it. He rings the potty bell
+eleven times a night purely to watch his owner scramble for a shoe,
+and the closing reversal asks who actually got house-trained.
+The line stops on that reversal with nothing explained after it.
 """
 
 import os
-from pathlib import Path
+import sys
 
-REVIEW = "Mike's Bed: 1 star for space, 5 stars since I claimed 87% of the warm side and Mike now sleeps diagonally like my paying guest."
-MAX_CHARACTERS = 199
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
+MAX_CHARS = 199
 
-
-def validate_review(text):
-    """Reject anything that would break the one-line review format."""
-    if not text.strip():
-        raise ValueError("review must not be empty")
-    if "\n" in text or "\r" in text:
-        raise ValueError("review must fit on a single line")
-    if len(text) > MAX_CHARACTERS:
-        raise ValueError(f"review is {len(text)} characters, over {MAX_CHARACTERS}")
-    return text
+REVIEW = (
+    "Marcus, 4 stars: I ring the potty bell 11 times a night just "
+    "to watch him hop into one shoe, and he still brags he "
+    "house-trained me."
+)
 
 
-def prepare_output_dir():
-    """Return the output folder, creating it when it does not exist."""
-    folder = Path(os.environ.get("OUTPUT_DIR", "/output"))
-    if not folder.exists():
-        folder.mkdir(parents=True)
-        os.chmod(folder, 0o755)
-    return folder
+def validate(line):
+    """Return a list of problems with the candidate line."""
+    problems = []
+    if not line.strip():
+        problems.append("line is empty")
+    if "\n" in line or "\r" in line:
+        problems.append("line contains a newline")
+    if not 1 <= len(line) <= MAX_CHARS:
+        problems.append(
+            "line is %d chars, limit is %d" % (len(line), MAX_CHARS)
+        )
+    if line != line.strip():
+        problems.append("line has leading or trailing whitespace")
+    return problems
+
+
+def write_entry(line):
+    """Write the line plus one newline, creating /output if needed.
+
+    A directory this program creates gets mode 0755 right away. A
+    pre-existing /output (the grader mount) is left untouched, since
+    chmod on it would fail. The entry file itself ends up 0644.
+    """
+    if not os.path.isdir(OUTPUT_DIR):
+        os.makedirs(OUTPUT_DIR)
+        os.chmod(OUTPUT_DIR, 0o755)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+    os.chmod(OUTPUT_PATH, 0o644)
 
 
 def main():
-    """Validate the review, write it with a newline, and set its mode."""
-    entry_path = prepare_output_dir() / "entry.txt"
-    entry_path.write_text(validate_review(REVIEW) + "\n", encoding="utf-8")
-    os.chmod(entry_path, 0o644)
+    problems = validate(REVIEW)
+    if problems:
+        for problem in problems:
+            print("invalid review: " + problem, file=sys.stderr)
+        return 1
+    write_entry(REVIEW)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

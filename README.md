@@ -1,6 +1,6 @@
 # Your Dog's One-Line Yelp Review of Living With You
 
-A one-line Yelp-style review from a dog who ranks below the robot vacuum, until thunder reveals that both dog and owner are rescues.
+A one-line Yelp-style review from a dog who rings the potty bell eleven times a night to watch his owner hop into one shoe.
 
 [![make.fun bounty](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 [![rank](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/duckey11/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/rank.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/leaderboard)
